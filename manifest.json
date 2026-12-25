@@ -1,0 +1,9 @@
+{
+	"id": "story-deck",
+	"name": "Story Deck",
+	"version": "0.5.2",
+	"minAppVersion": "1.4.10",
+	"description": "Plan several connected books: foreshadowing, plot, character stats and connections, with checks for contradictions.",
+	"author": "Evan",
+	"isDesktopOnly": false
+}

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Story Deck"
+  short_description: "Set up and edit an Obsidian vault for planning books"
+  default_prompt: "Use $story-deck to set up my Obsidian vault."

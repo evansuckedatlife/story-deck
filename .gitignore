@@ -1,0 +1,9 @@
+node_modules
+main.js
+gift/
+*.zip
+*.map
+data.json
+test-vault/.obsidian/workspace*.json
+test-vault/.obsidian/plugins/
+.DS_Store

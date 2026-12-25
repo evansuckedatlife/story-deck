@@ -1,0 +1,904 @@
+/* A four-colour deck. The symbol is always shown too, so colour is never the only cue. */
+body {
+	--story-deck-S: var(--text-muted);
+	--story-deck-H: #e34948;
+	--story-deck-D: #2a78d6;
+	--story-deck-C: #008300;
+}
+
+body.theme-dark {
+	--story-deck-H: #f2606a;
+	--story-deck-D: #3987e5;
+}
+
+.story-deck-symbol.is-S {
+	color: var(--story-deck-S);
+}
+
+.story-deck-symbol.is-H {
+	color: var(--story-deck-H);
+}
+
+.story-deck-symbol.is-D {
+	color: var(--story-deck-D);
+}
+
+.story-deck-symbol.is-C {
+	color: var(--story-deck-C);
+}
+
+.story-deck {
+	container-type: inline-size;
+}
+
+.story-deck-muted {
+	color: var(--text-muted);
+}
+
+.story-deck-bar,
+.story-deck-group,
+.story-deck-names,
+.story-deck-chips {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--size-4-2);
+}
+
+.story-deck-bar {
+	justify-content: space-between;
+}
+
+.story-deck-import {
+	margin-top: var(--size-4-4);
+}
+
+.story-deck-bar select[data-key="reader"] {
+	max-width: 320px;
+}
+
+.story-deck-bar .is-problem {
+	color: var(--text-error);
+}
+
+.story-deck-bar select {
+	max-width: 220px;
+}
+
+.story-deck-names {
+	margin-bottom: var(--size-4-2);
+}
+
+.story-deck-tabs {
+	display: flex;
+	padding: 2px;
+	background: var(--background-modifier-border);
+	border-radius: var(--button-radius);
+}
+
+.story-deck .story-deck-tabs button {
+	color: var(--text-muted);
+	background: transparent;
+	box-shadow: none;
+}
+
+.story-deck .story-deck-tabs button.is-active {
+	color: var(--text-normal);
+	background: var(--background-primary);
+}
+
+.story-deck-suit {
+	margin-bottom: var(--size-4-4);
+}
+
+.story-deck-suit-head {
+	display: flex;
+	align-items: baseline;
+	gap: var(--size-4-3);
+	margin-bottom: var(--size-4-1);
+}
+
+.story-deck-suit-name {
+	font-weight: var(--font-semibold);
+}
+
+.story-deck-slots {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
+	gap: var(--size-4-2);
+}
+
+/* Two even lines, ace to 8 and 7 to 2. */
+@container (min-width: 560px) {
+	.story-deck-slots {
+		grid-template-columns: repeat(7, minmax(0, 1fr));
+	}
+}
+
+/* Wide enough for a whole suit on one line. */
+@container (min-width: 1000px) {
+	.story-deck-slots {
+		grid-template-columns: repeat(13, minmax(0, 1fr));
+	}
+}
+
+.story-deck button.story-deck-slot {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	justify-content: flex-start;
+	gap: var(--size-4-1);
+	height: auto;
+	min-height: 96px;
+	padding: var(--size-4-2);
+	text-align: left;
+	white-space: normal;
+	font-size: var(--font-ui-smaller);
+	line-height: 1.25;
+	color: var(--text-normal);
+	background: var(--background-primary-alt);
+	border: 1px solid var(--background-modifier-border-hover);
+	border-radius: var(--radius-m);
+	box-shadow: none;
+}
+
+.story-deck button.story-deck-slot:hover {
+	border-color: var(--interactive-accent);
+}
+
+.story-deck button.story-deck-slot.is-selected {
+	border: 2px solid var(--interactive-accent);
+}
+
+.story-deck button:focus-visible,
+.story-deck-panel button:focus-visible,
+.story-deck-checks button:focus-visible {
+	outline: 2px solid var(--interactive-accent);
+	outline-offset: 1px;
+}
+
+.story-deck button.story-deck-slot.is-empty {
+	color: var(--text-muted);
+	background: transparent;
+	border-style: dashed;
+	border-color: var(--background-modifier-border);
+}
+
+.story-deck button.story-deck-slot.is-clash {
+	border: 2px solid var(--text-error);
+}
+
+.story-deck-card {
+	font-size: var(--font-ui-medium);
+	font-weight: var(--font-semibold);
+}
+
+.story-deck-slot.is-empty .story-deck-card {
+	font-weight: var(--font-normal);
+	opacity: 0.6;
+}
+
+.story-deck-name,
+.story-deck-later {
+	max-width: 100%;
+	overflow-wrap: anywhere;
+}
+
+.story-deck-later {
+	color: var(--text-muted);
+	font-style: italic;
+}
+
+.story-deck-empty {
+	max-width: 40ch;
+	margin: var(--size-4-12) auto;
+	text-align: center;
+}
+
+.story-deck-empty .story-deck-chips {
+	justify-content: center;
+}
+
+.story-deck-checks button.story-deck-finding {
+	display: block;
+	width: 100%;
+	height: auto;
+	margin-bottom: var(--size-4-2);
+	padding: var(--size-4-2) var(--size-4-3);
+	text-align: left;
+	white-space: normal;
+	line-height: var(--line-height-tight);
+	background: transparent;
+	border: 1px solid var(--background-modifier-border);
+	box-shadow: none;
+}
+
+.story-deck-checks button.story-deck-finding:hover {
+	background: var(--background-modifier-hover);
+}
+
+.story-deck-finding-note {
+	font-weight: var(--font-semibold);
+}
+
+.story-deck-finding.is-problem .story-deck-finding-note {
+	color: var(--text-error);
+}
+
+.story-deck-stats {
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	gap: var(--size-4-2);
+}
+
+.story-deck-stats label {
+	display: flex;
+	flex-direction: column;
+	color: var(--text-muted);
+	font-size: var(--font-ui-smaller);
+	text-align: left;
+}
+
+.story-deck-stats input {
+	width: 72px;
+}
+
+.story-deck-chips {
+	justify-content: flex-end;
+}
+
+.story-deck-error {
+	min-height: 1.5em;
+	color: var(--text-error);
+}
+
+/* ---------- Character panel ---------- */
+
+.story-deck-panel h4,
+.story-deck-panel-head {
+	margin: 0 0 var(--size-4-1);
+}
+
+.story-deck-panel h6,
+.story-deck-plot h6 {
+	margin: var(--size-4-4) 0 var(--size-4-2);
+}
+
+.story-deck-panel .story-deck-moment {
+	margin: var(--size-4-3) 0;
+}
+
+.story-deck-moment select {
+	width: 100%;
+}
+
+.story-deck-rows {
+	display: flex;
+	flex-direction: column;
+	gap: var(--size-4-1);
+	font-size: var(--font-ui-small);
+}
+
+.story-deck-row {
+	display: flex;
+	justify-content: space-between;
+	gap: var(--size-4-2);
+}
+
+.story-deck-meters {
+	display: grid;
+	grid-template-columns: auto minmax(40px, 1fr) auto;
+	align-items: center;
+	gap: var(--size-4-1) var(--size-4-2);
+	font-size: var(--font-ui-small);
+}
+
+.story-deck-track {
+	position: relative;
+	height: 6px;
+	background: var(--background-modifier-border);
+	border-radius: 4px;
+}
+
+.story-deck-fill {
+	height: 100%;
+	background: var(--interactive-accent);
+	border-radius: 4px;
+}
+
+/* Where the character started. */
+.story-deck-tick {
+	position: absolute;
+	top: -3px;
+	width: 2px;
+	height: 12px;
+	margin-left: -1px;
+	background: var(--text-normal);
+	box-shadow: 0 0 0 1px var(--background-secondary);
+}
+
+.story-deck-number {
+	font-variant-numeric: tabular-nums;
+}
+
+.story-deck button.story-deck-link,
+.story-deck-panel button.story-deck-link {
+	display: inline;
+	height: auto;
+	padding: 0;
+	font-size: inherit;
+	text-align: left;
+	white-space: normal;
+	color: var(--link-color);
+	background: transparent;
+	box-shadow: none;
+}
+
+.story-deck button.story-deck-link:hover,
+.story-deck-panel button.story-deck-link:hover {
+	text-decoration: underline;
+}
+
+.story-deck-panel button.story-deck-change {
+	display: block;
+	width: 100%;
+	height: auto;
+	padding: var(--size-4-1) var(--size-4-2);
+	text-align: left;
+	white-space: normal;
+	line-height: var(--line-height-tight);
+	font-size: inherit;
+	background: transparent;
+	border-left: 2px solid var(--interactive-accent);
+	border-radius: 0;
+	box-shadow: none;
+}
+
+.story-deck-panel button.story-deck-change:hover,
+.story-deck-panel button.story-deck-change.is-current {
+	background: var(--background-modifier-hover);
+}
+
+.story-deck-panel button.story-deck-change.is-later {
+	color: var(--text-muted);
+	border-left: 2px dashed var(--background-modifier-border-focus);
+}
+
+.story-deck-change-name {
+	font-weight: var(--font-semibold);
+}
+
+/* ---------- Connections and plot ---------- */
+
+.story-deck-map,
+.story-deck-plot {
+	display: flex;
+	flex-direction: column;
+}
+
+.story-deck-canvas {
+	flex: 1;
+	min-height: 240px;
+	margin: var(--size-4-2) 0;
+	border: 1px solid var(--background-modifier-border);
+	border-radius: var(--radius-m);
+}
+
+.story-deck-legend {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--size-4-1) var(--size-4-4);
+	font-size: var(--font-ui-smaller);
+}
+
+.story-deck-legend button {
+	margin-left: auto;
+}
+
+.story-deck-plot > * {
+	flex-shrink: 0;
+}
+
+.story-deck-plot > button {
+	align-self: flex-start;
+	margin-top: var(--size-4-3);
+}
+
+.story-deck-plot > .story-deck-scroll {
+	/* Keeps what is scrolled to clear of the fixed row and column. */
+	scroll-padding: var(--story-deck-head, 0) 0 0 var(--story-deck-first, 0);
+	flex-shrink: 1;
+	min-height: 200px;
+	overflow: auto;
+	border: 1px solid var(--background-modifier-border);
+	border-radius: var(--radius-m);
+}
+
+.story-deck-grid {
+	width: max-content;
+	min-width: 100%;
+	border-collapse: separate;
+	border-spacing: 0;
+	font-size: var(--font-ui-small);
+}
+
+.story-deck-grid th,
+.story-deck-grid td {
+	min-width: 132px;
+	max-width: 180px;
+	padding: var(--size-4-1);
+	vertical-align: top;
+	text-align: left;
+	border-right: 1px solid var(--background-modifier-border);
+	border-bottom: 1px solid var(--background-modifier-border);
+}
+
+.story-deck-grid thead th {
+	padding: var(--size-4-2);
+	font-weight: var(--font-semibold);
+	background: var(--background-primary);
+}
+
+.story-deck-grid thead {
+	position: sticky;
+	top: -1px;
+	background: var(--background-primary);
+	z-index: 2;
+}
+
+/* A book's name stays in sight while its chapters scroll past. */
+.story-deck-stay {
+	position: sticky;
+	left: calc(var(--story-deck-first, 0px) + var(--size-4-2));
+}
+
+.story-deck-board .story-deck-stay {
+	left: var(--size-4-2);
+}
+
+.story-deck-grid thead td:first-child,
+.story-deck-table thead th:first-child,
+.story-deck-grid tbody th {
+	position: sticky;
+	/* Covers the table's own edge too, so nothing shows beside it when scrolled. */
+	left: -1px;
+	z-index: 1;
+	padding: var(--size-4-2);
+	font-weight: var(--font-normal);
+	background: var(--background-primary);
+}
+
+.story-deck-grid td.is-target,
+.story-deck-twists .is-target {
+	background: var(--background-modifier-hover);
+	box-shadow: inset 0 0 0 2px var(--interactive-accent);
+}
+
+.story-deck button.story-deck-event {
+	display: block;
+	width: 100%;
+	height: auto;
+	margin-bottom: var(--size-4-1);
+	padding: var(--size-4-1) var(--size-4-2);
+	text-align: left;
+	white-space: normal;
+	line-height: var(--line-height-tight);
+	font-size: var(--font-ui-small);
+	background: var(--background-primary-alt);
+	border: 1px solid var(--background-modifier-border-hover);
+	border-radius: var(--radius-s);
+	box-shadow: none;
+}
+
+.story-deck button.story-deck-event[draggable="true"] {
+	cursor: grab;
+}
+
+.story-deck button.story-deck-event .story-deck-muted {
+	font-size: var(--font-ui-smaller);
+}
+
+.story-deck button.story-deck-event:hover {
+	border-color: var(--interactive-accent);
+}
+
+/* ---------- Foreshadowing ---------- */
+
+.story-deck-twists .story-deck-grid tbody th {
+	min-width: 220px;
+	max-width: 260px;
+}
+
+.story-deck-twists .story-deck-grid tbody th > div {
+	margin-top: var(--size-4-1);
+}
+
+.story-deck-twists .story-deck-grid tbody th > button[data-key] {
+	margin-top: var(--size-4-2);
+}
+
+.story-deck-hint-kind {
+	font-weight: var(--font-semibold);
+	font-size: var(--font-ui-smaller);
+}
+
+/* The words "Clue", "False lead" and "Reveal" are always shown, so the edge is only a second cue. */
+.story-deck button.story-deck-event.is-clue {
+	border-left: 3px solid var(--text-muted);
+}
+
+.story-deck button.story-deck-event.is-false-lead {
+	border-left: 3px dashed var(--text-muted);
+}
+
+.story-deck button.story-deck-event.is-reveal {
+	border: 2px solid var(--interactive-accent);
+}
+
+.story-deck .is-ahead button.story-deck-event {
+	opacity: 0.35;
+}
+
+/* A guess is a note, not evidence, so it has a second sheet behind it. */
+.story-deck button.story-deck-event.is-guess {
+	font-style: italic;
+	background: var(--background-secondary);
+	box-shadow: 3px 3px 0 -1px var(--background-primary), 3px 3px 0 0 var(--background-modifier-border-hover);
+}
+
+.story-deck button.story-deck-event.is-guess .story-deck-hint-kind {
+	font-style: normal;
+}
+
+/* ---------- The board of one twist ---------- */
+
+.story-deck-board-summary {
+	min-height: 5.2em;
+	margin: var(--size-4-2) 0 var(--size-4-3);
+	font-size: var(--font-ui-medium);
+	line-height: var(--line-height-normal);
+}
+
+.story-deck-plot > .story-deck-board {
+	/* In a small window the page scrolls, so the cards are never cut off. */
+	flex-shrink: 0;
+	padding-bottom: var(--size-4-2);
+}
+
+.story-deck-board-grid {
+	display: grid;
+	grid-auto-columns: max-content;
+	grid-template-rows: auto auto minmax(220px, auto) auto;
+	width: max-content;
+	min-width: 100%;
+	padding: 0 var(--size-4-3);
+}
+
+.story-deck-board-book,
+.story-deck-board-chapter {
+	padding: var(--size-4-1) var(--size-4-2);
+	font-size: var(--font-ui-small);
+	border-bottom: 1px solid var(--background-modifier-border);
+}
+
+.story-deck-board-book {
+	font-weight: var(--font-semibold);
+	border-left: 1px solid var(--background-modifier-border);
+}
+
+.story-deck-board-chapter {
+	color: var(--text-muted);
+	text-align: center;
+}
+
+.story-deck-board-chapter.story-deck-reached {
+	color: var(--text-normal);
+	font-weight: var(--font-semibold);
+	border-bottom-color: var(--interactive-accent);
+}
+
+.story-deck-stop {
+	display: flex;
+	align-items: center;
+	padding: var(--size-4-3) 0;
+	border-radius: var(--radius-m);
+}
+
+.story-deck .story-deck-board button.story-deck-event {
+	flex: none;
+	width: 180px;
+	margin: 0;
+}
+
+.story-deck .story-deck-board button.story-deck-board-start {
+	width: 150px;
+	font-weight: var(--font-semibold);
+	font-size: var(--font-ui-medium);
+}
+
+.story-deck .story-deck-board button.story-deck-board-blank {
+	width: 130px;
+	min-height: 64px;
+	color: var(--text-muted);
+	text-align: center;
+	background: transparent;
+	border-style: dashed;
+}
+
+.story-deck-board-truth {
+	margin-top: var(--size-4-1);
+	padding-top: var(--size-4-1);
+	border-top: 1px solid var(--background-modifier-border);
+}
+
+/* A dotted line with a round joint at each end. */
+.story-deck-join {
+	flex: none;
+	width: 36px;
+	height: 8px;
+	margin: 0 4px;
+	background:
+		radial-gradient(circle at 4px 4px, var(--text-muted) 3px, transparent 3.5px),
+		radial-gradient(circle at calc(100% - 4px) 4px, var(--text-muted) 3px, transparent 3.5px),
+		repeating-linear-gradient(to right, var(--text-faint) 0 3px, transparent 3px 6px) center / calc(100% - 8px) 2px no-repeat;
+}
+
+/* Cards in one chapter are held together by a dotted line down each side, from the first card to the last. The line passes through the joints beside it. */
+.story-deck-stack.is-many {
+	margin: 0 -13px;
+}
+
+.story-deck-branch {
+	position: relative;
+	padding: var(--size-4-1) 14px;
+}
+
+.story-deck-branch:not(:only-child) {
+	background:
+		radial-gradient(circle at 5px 50%, var(--text-muted) 3px, transparent 3.5px),
+		radial-gradient(circle at calc(100% - 5px) 50%, var(--text-muted) 3px, transparent 3.5px);
+}
+
+.story-deck-branch:only-child {
+	padding: 0;
+}
+
+.story-deck-branch:not(:only-child)::before,
+.story-deck-branch:not(:only-child)::after {
+	content: '';
+	position: absolute;
+	top: 0;
+	bottom: 0;
+	width: 2px;
+	background: repeating-linear-gradient(to bottom, var(--text-faint) 0 3px, transparent 3px 6px);
+}
+
+.story-deck-branch::before {
+	left: 4px;
+}
+
+.story-deck-branch::after {
+	right: 4px;
+}
+
+.story-deck-branch:first-child::before,
+.story-deck-branch:first-child::after {
+	top: 50%;
+}
+
+.story-deck-branch:last-child::before,
+.story-deck-branch:last-child::after {
+	bottom: 50%;
+}
+
+.story-deck-drawer {
+	min-height: 48px;
+	padding: var(--size-4-2);
+	border: 1px dashed var(--background-modifier-border-hover);
+	border-radius: var(--radius-m);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.story-deck-board.is-stepping .story-deck-stop.story-deck-reached {
+		animation: story-deck-arrive 350ms ease-out;
+	}
+}
+
+@keyframes story-deck-arrive {
+	from {
+		opacity: 0;
+		transform: translateX(24px);
+	}
+}
+
+/* ---------- Stats ---------- */
+
+.story-deck .story-deck-table th,
+.story-deck .story-deck-table td {
+	min-width: 64px;
+	padding: var(--size-4-1) var(--size-4-2);
+	font-variant-numeric: tabular-nums;
+}
+
+.story-deck .story-deck-table th:not(:first-child),
+.story-deck .story-deck-table td {
+	text-align: right;
+}
+
+.story-deck .story-deck-table th:first-child {
+	min-width: 150px;
+}
+
+.story-deck-table .is-sorted {
+	font-weight: var(--font-bold);
+	text-decoration: underline;
+}
+
+.story-deck-table input {
+	width: 58px;
+	text-align: right;
+}
+
+/* The edge of the last chapter readers have got to. */
+.story-deck .story-deck-grid td.story-deck-reached {
+	border-right: 2px solid var(--interactive-accent);
+}
+
+.story-deck-table select {
+	width: 100%;
+	margin-top: var(--size-4-1);
+}
+
+.story-deck-trial > * {
+	background: var(--background-secondary);
+}
+
+.story-deck .story-deck-grid .story-deck-trial > th {
+	background: var(--background-secondary);
+}
+
+.story-deck-actions {
+	margin: var(--size-4-3) 0;
+}
+
+.story-deck-area textarea,
+.story-deck-area input {
+	width: 100%;
+	min-width: 280px;
+}
+
+.story-deck-area textarea {
+	resize: vertical;
+}
+
+.story-deck button.story-deck-plus {
+	width: 100%;
+	height: 24px;
+	padding: 0;
+	color: var(--text-muted);
+	background: transparent;
+	box-shadow: none;
+	opacity: 0.4;
+}
+
+.story-deck td:hover > button.story-deck-plus,
+.story-deck button.story-deck-plus:focus-visible {
+	background: var(--background-modifier-hover);
+	opacity: 1;
+}
+
+.story-deck-lane {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--size-4-2);
+}
+
+.story-deck-lane button.story-deck-event {
+	width: 180px;
+	margin: 0;
+}
+
+/* ---------- The card beside an event ---------- */
+
+.story-deck-hover {
+	position: fixed;
+	z-index: var(--layer-tooltip);
+	box-sizing: border-box;
+	width: max-content;
+	max-width: min(340px, calc(100vw - 16px));
+	max-height: min(420px, calc(100vh - 16px));
+	padding: var(--size-4-3);
+	overflow: auto;
+	font-size: var(--font-ui-small);
+	line-height: var(--line-height-tight);
+	color: var(--text-normal);
+	background: var(--background-primary);
+	border: 1px solid var(--background-modifier-border-hover);
+	border-radius: var(--radius-m);
+	box-shadow: var(--shadow-l);
+	overflow-wrap: anywhere;
+}
+
+.story-deck-hover-name {
+	font-size: var(--font-ui-medium);
+	font-weight: var(--font-semibold);
+}
+
+.story-deck-hover p {
+	margin: var(--size-4-2) 0 0;
+}
+
+.story-deck-hover-rows {
+	display: grid;
+	grid-template-columns: max-content 1fr;
+	gap: var(--size-4-1) var(--size-4-3);
+	margin-top: var(--size-4-2);
+}
+
+.story-deck-hover-twist {
+	font-weight: var(--font-semibold);
+}
+
+.story-deck-hover-twist:not(:first-child) {
+	margin-top: var(--size-4-1);
+}
+
+.story-deck-hover-rows:empty {
+	display: none;
+}
+
+.story-deck-hover-rows > .story-deck-muted:only-child {
+	grid-column: 1 / -1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.story-deck-hover {
+		animation: story-deck-fade 100ms ease-out;
+	}
+
+	.story-deck button.story-deck-event.is-new {
+		animation: story-deck-new 1.4s ease-out;
+	}
+}
+
+@keyframes story-deck-fade {
+	from {
+		opacity: 0;
+	}
+}
+
+@keyframes story-deck-new {
+	0%,
+	40% {
+		outline: 2px solid var(--interactive-accent);
+	}
+
+	100% {
+		outline: 2px solid transparent;
+	}
+}
+
+/* ---------- Undo and import ---------- */
+
+.story-deck-message {
+	margin: var(--size-4-2) 0;
+	padding: var(--size-4-2) var(--size-4-3);
+	color: var(--text-normal);
+	background: var(--background-secondary);
+	border-radius: var(--radius-s);
+	user-select: text;
+}
+
+.story-deck-undo {
+	margin-left: var(--size-4-3);
+}
+
+.story-deck-lost {
+	max-height: 260px;
+	margin-bottom: var(--size-4-3);
+	padding: 0 var(--size-4-3);
+	overflow: auto;
+	border: 1px solid var(--background-modifier-border);
+	border-radius: var(--radius-m);
+}

@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Story Deck</title>
+<style>
+	:root {
+		--paper: #fbfaf7; --ink: #23211d; --soft: #6b665c; --line: #ddd8cd; --box: #f2efe8; --accent: #a8322f;
+		color-scheme: light dark;
+	}
+	@media (prefers-color-scheme: dark) {
+		:root { --paper: #1c1b19; --ink: #e9e5dc; --soft: #a39d91; --line: #3b3833; --box: #272522; --accent: #ea7a72; }
+	}
+	* { box-sizing: border-box; }
+	body {
+		margin: 0; padding: 40px 24px 96px; color: var(--ink); background: var(--paper);
+		font: 17px/1.65 system-ui, -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+	}
+	main { max-width: 720px; margin: 0 auto; }
+	header { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+	h1 { margin: 0; font-size: 34px; line-height: 1.2; letter-spacing: -0.01em; }
+	h1 span { color: var(--accent); }
+	section { margin-top: 14px; }
+	@media (min-width: 700px) { b { white-space: nowrap; } }
+	h2 { margin: 56px 0 12px; font-size: 23px; line-height: 1.3; }
+	h3 { margin: 28px 0 4px; font-size: 17px; }
+	p, ul, ol { margin: 0 0 14px; }
+	ol, ul { padding-left: 24px; }
+	li { margin-bottom: 10px; }
+	li::marker { color: var(--accent); font-weight: 600; }
+	button {
+		padding: 8px 16px; font: inherit; font-size: 15px; color: var(--ink); background: var(--box);
+		border: 1px solid var(--line); border-radius: 8px; cursor: pointer;
+	}
+	button:hover { border-color: var(--accent); }
+	button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+	figure { margin: 28px 0; }
+	figure img { display: block; width: 100%; border: 1px solid var(--line); border-radius: 10px; }
+	figcaption { margin-top: 8px; font-size: 15px; color: var(--soft); }
+	.note { padding: 14px 18px; background: var(--box); border-radius: 10px; }
+	.note > :last-child { margin-bottom: 0; }
+	kbd { padding: 1px 6px; font: inherit; font-size: 0.88em; background: var(--box); border: 1px solid var(--line); border-radius: 5px; }
+	code { font-size: 0.92em; }
+	html[lang="en"] [data-lang="zh"], html[lang="zh"] [data-lang="en"] { display: none; }
+</style>
+</head>
+<body>
+<main>
+
+<header>
+	<h1><span aria-hidden="true">&spades;</span> Story Deck</h1>
+	<button id="language" type="button">中文</button>
+</header>
+
+<section data-lang="en">
+	<p>Story Deck is an Obsidian plugin for planning several connected books. It shows your foreshadowing, plot, characters and how they connect, and it points out contradictions. Everything stays in your own notes, on your own computer.</p>
+
+	<h2>Set it up</h2>
+	<p>The steps are the same on Windows and Mac. Try it on a copy of your vault folder first.</p>
+	<ol>
+		<li>In Obsidian, open <b>Settings → Community plugins</b> and turn community plugins on.</li>
+		<li>Beside <b>Installed plugins</b>, click the folder icon. Your plugins folder opens. Copy the <b>story-deck</b> folder that came with this page into it.</li>
+		<li>Click the refresh icon beside <b>Installed plugins</b>, turn on <b>Story Deck</b>, and close Settings.</li>
+		<li>A window called <b>Import this vault</b> is waiting. Click <b>Get ready</b>. It backs up every note first, then writes instructions for ChatGPT.</li>
+		<li>Click <b>Copy message</b> and paste it into ChatGPT. Use the ChatGPT you already use to edit your vault. Keep Obsidian open while it works.</li>
+		<li>Answer its questions. When it is done, click <b>Check</b> in the same window. It compares every note with the backup, and it can put back anything that went missing.</li>
+	</ol>
+	<p>To open that window again, press <kbd>Ctrl</kbd>+<kbd>P</kbd> (<kbd>Cmd</kbd>+<kbd>P</kbd> on a Mac) and type <b>Import</b>. For Chinese, change <b>Language</b> at the top of it, or in Settings under <b>Story Deck</b>.</p>
+
+	<h3>Which AI to use</h3>
+	<p>Use one that can open the folder your vault is in. With ChatGPT Plus, that is <b>Codex</b> in the ChatGPT desktop app. Google Antigravity works too. Open your vault folder there before you paste the message.</p>
+	<p><b>Get ready</b> also puts the Story Deck skill inside your vault, where both of them look for it. After the import you can simply ask, for example “Add this chapter to my vault” or “What have I left open?”. You don’t have to upload anything. <b>story-deck-skill.zip</b> is the same skill, in case you ever need to upload it.</p>
+
+	<h3>On your second computer</h3>
+	<p>If your vault doesn’t sync, do the setup on one computer and treat that as your main copy. The plugin, its settings and the instructions are all inside the vault folder. To work on the other computer:</p>
+	<ol>
+		<li>Close Obsidian on both computers.</li>
+		<li>Copy the whole vault folder across, for example on a USB drive. If there is an older copy there, rename it first and keep it until you have checked the new one.</li>
+		<li>In Obsidian, choose <b>Open folder as vault</b>. If it asks whether you trust the author, choose <b>Trust author and enable plugins</b>.</li>
+	</ol>
+	<p>Work on one computer at a time. Changes in one copy don’t reach the other, and Story Deck can’t merge two copies.</p>
+
+	<h2>Where to start</h2>
+	<p>Click the spade on the left side of Obsidian. The five views share one tab, and you switch between them at the top.</p>
+	<ul>
+		<li><b>Foreshadowing</b> has one row for each twist, with your chapters across the top in reading order. Click <b>+</b> to add a clue, a false lead or a guess. Change <b>Whole story</b> to a chapter to see what readers think by then.</li>
+		<li><b>Open board</b> shows one twist as a chain of evidence, from what readers think to the reveal. Click <b>Step through</b>, then use the left and right arrow keys.</li>
+		<li><b>Plot</b> has a row for each plotline, by chapter or by date.</li>
+		<li><b>Connections</b> is a map of your characters. <b>Stats</b> has everyone’s numbers and a calculator. It starts with no formulas, so click <b>Add formula</b> to enter yours.</li>
+		<li><b>Deck</b> is for a book that gives its characters cards. You can write what each suit means in Settings, under <b>Story Deck</b>.</li>
+		<li><b>Checks</b> lists contradictions and gaps, such as a character who appears after dying, or a reveal with no clue before it.</li>
+	</ul>
+
+	<figure>
+		<img src="pictures/board.png" alt="The board for one twist, with clues, false leads and guesses joined by dotted lines">
+		<figcaption>One twist on its board, read as far as chapter 5. The story in these pictures is made up.</figcaption>
+	</figure>
+
+	<h3>Handy things</h3>
+	<ul>
+		<li><b>Rest the pointer on an event</b> to see a card with who is there, what it sets up and what it changes.</li>
+		<li><b>Drag</b> an event or a clue to another chapter. Right-click it for more.</li>
+		<li><b>Undo</b> with <kbd>Ctrl</kbd>+<kbd>Z</kbd> (<kbd>Cmd</kbd>+<kbd>Z</kbd>) in any of the views.</li>
+		<li><b>Choose a point in the story</b> where it says <b>At the start</b>. The deck, the map, the stats and the character panel then show the story at that event.</li>
+		<li>When you rename a note and Obsidian asks about links, choose <b>Always update</b>.</li>
+	</ul>
+
+	<figure>
+		<img src="pictures/hover.png" alt="The plot table with a card open beside one event">
+		<figcaption>The card for an event in the plot table.</figcaption>
+	</figure>
+
+	<h2>What it does to your notes</h2>
+	<ul>
+		<li>It changes a note only when you save a form, drag something, choose a card, or use a menu. ChatGPT edits your notes only when you ask it to.</li>
+		<li>It keeps its own notes in a folder called <b>Story Deck</b>, and the backup in a hidden folder called <code>.story-deck-backup</code>. <b>Get ready</b> also adds a short note called <b>AGENTS</b> and a hidden folder called <code>.agents</code>, which tell ChatGPT where the instructions are.</li>
+		<li>It never goes online and has no account.</li>
+		<li>To remove it, turn it off in Settings. Your notes stay as they are.</li>
+	</ul>
+</section>
+
+<section data-lang="zh">
+	<p>Story Deck 是一个 Obsidian 插件，用来规划几本互相关联的书。它展示伏笔、情节、角色和角色之间的关系，并指出前后矛盾的地方。所有内容都保存在你自己的笔记里，留在你自己的电脑上。</p>
+
+	<h2>安装</h2>
+	<p>Windows 和 Mac 的步骤相同。请先用库文件夹的副本试一试。</p>
+	<ol>
+		<li>在 Obsidian 中打开<b>设置 → 第三方插件</b>（Settings → Community plugins），关闭安全模式，启用第三方插件。</li>
+		<li>在<b>已安装插件</b>（Installed plugins）旁边点击文件夹图标，插件文件夹就会打开。把和这个网页放在一起的 <b>story-deck</b> 文件夹复制进去。</li>
+		<li>点击<b>已安装插件</b>旁边的刷新图标，打开 <b>Story Deck</b>，然后关闭设置。</li>
+		<li>这时会看到 <b>Import this vault</b> 窗口。在窗口顶部把 <b>Language / 语言</b> 改成<b>中文（简体）</b>，再点击<b>准备</b>。它会先备份所有笔记，再写好给 ChatGPT 的说明。</li>
+		<li>点击<b>复制这段话</b>，粘贴到 ChatGPT。请用你平时用来编辑库的那个 ChatGPT。它工作时不要关闭 Obsidian。</li>
+		<li>回答它的问题。完成后，在同一个窗口里点击<b>检查</b>。它会把每篇笔记与备份作比较，丢失的内容可以恢复。</li>
+	</ol>
+	<p>想再次打开这个窗口，请按 <kbd>Ctrl</kbd>+<kbd>P</kbd>（Mac 上是 <kbd>Cmd</kbd>+<kbd>P</kbd>），输入<b>导入</b>。语言也可以在设置里的 <b>Story Deck</b> 页面更改。</p>
+
+	<h3>用哪个 AI</h3>
+	<p>要用能打开库文件夹的 AI。如果你有 ChatGPT Plus，就用 ChatGPT 桌面应用里的 <b>Codex</b>。Google Antigravity 也可以。请先在里面打开你的库文件夹，再粘贴那段话。</p>
+	<p>点击<b>准备</b>时，Story Deck 技能也会放进你的库里，这两个工具都会在那里找到它。导入完成后，可以直接说“把这一章加进我的库”或“我还有什么没写完？”。不需要上传任何东西。<b>story-deck-skill.zip</b> 是同一个技能，以后如果需要上传时再用。</p>
+
+	<h3>第二台电脑</h3>
+	<p>如果你的库不会同步，请只在一台电脑上安装，并把它当作主要的一份。插件、它的设置和说明都在库文件夹里。要在另一台电脑上写作时：</p>
+	<ol>
+		<li>在两台电脑上都关闭 Obsidian。</li>
+		<li>把整个库文件夹复制过去，例如用 U 盘。如果那边有旧的一份，先给它改名，确认新的没问题之前不要删除。</li>
+		<li>在 Obsidian 中打开这个文件夹（Open folder as vault）。如果它问你是否信任作者，请选择信任并启用插件（Trust author and enable plugins）。</li>
+	</ol>
+	<p>一次只在一台电脑上写。一份里的改动不会出现在另一份里，Story Deck 也不能合并两份。</p>
+
+	<h2>从哪里开始</h2>
+	<p>点击 Obsidian 左侧的黑桃图标。五个视图共用一个标签页，在顶部切换。</p>
+	<ul>
+		<li><b>伏笔</b>：每个反转一行，上方是按阅读顺序排列的章节。点击 <b>+</b> 可以添加线索、误导或猜测。把<b>整个故事</b>改成某一章，就能看到读者读到那里时的想法。</li>
+		<li><b>打开线索板</b>：把一个反转展开成一条证据链，从读者以为的事一直到揭晓。点击<b>逐章查看</b>，再用左右方向键前后移动。</li>
+		<li><b>情节</b>：每条情节线一行，可以按章节或按日期排列。</li>
+		<li><b>关系图</b>是角色之间的关系。<b>能力值</b>列出每个人的数值，还可以试算。开始时没有公式，点击<b>添加公式</b>写你自己的。</li>
+		<li><b>牌组</b>用于给角色分配扑克牌的那本书。每种花色的含义可以在设置里的 <b>Story Deck</b> 页面填写。</li>
+		<li><b>检查</b>列出矛盾和空缺，例如已经去世的角色又出现，或者揭晓之前没有线索。</li>
+	</ul>
+
+	<figure>
+		<img src="pictures/board.png" alt="一个反转的线索板，线索、误导和猜测用虚线相连">
+		<figcaption>一个反转的线索板，读到第 5 章。图中的故事是虚构的。</figcaption>
+	</figure>
+
+	<h3>方便的小功能</h3>
+	<ul>
+		<li><b>把鼠标停在事件上</b>，会出现一张小卡片，写着谁在场、埋下了什么伏笔、改变了什么。</li>
+		<li><b>拖动</b>事件或线索，可以换到别的章节。右键点击有更多选项。</li>
+		<li>在任何一个视图里按 <kbd>Ctrl</kbd>+<kbd>Z</kbd>（Mac 上是 <kbd>Cmd</kbd>+<kbd>Z</kbd>）可以<b>撤销</b>。</li>
+		<li>在显示<b>开始时</b>的地方<b>选择故事进行到哪里</b>，牌组、关系图、能力值和角色面板都会显示那一刻的情况。</li>
+		<li>重命名笔记时，如果 Obsidian 询问是否更新链接，请选择始终更新。</li>
+	</ul>
+
+	<figure>
+		<img src="pictures/hover.png" alt="情节表，其中一个事件旁边打开了小卡片">
+		<figcaption>情节表里一个事件的小卡片。</figcaption>
+	</figure>
+
+	<h2>它会怎样改动你的笔记</h2>
+	<ul>
+		<li>只有在你保存表单、拖动、选牌或使用菜单时，它才会改动笔记。只有你要求时，ChatGPT 才会编辑你的笔记。</li>
+		<li>它自己的笔记放在名为 <b>Story Deck</b> 的文件夹里，备份放在隐藏文件夹 <code>.story-deck-backup</code> 里。点击<b>准备</b>还会添加一篇简短的 <b>AGENTS</b> 笔记和一个隐藏文件夹 <code>.agents</code>，告诉 ChatGPT 说明在哪里。</li>
+		<li>它从不联网，也不需要账号。</li>
+		<li>不想用时，在设置里关闭它就可以。你的笔记会保持原样。</li>
+	</ul>
+</section>
+
+</main>
+<script>
+	const button = document.getElementById('language');
+	button.addEventListener('click', () => {
+		const zh = document.documentElement.lang === 'en';
+		document.documentElement.lang = zh ? 'zh' : 'en';
+		button.textContent = zh ? 'English' : '中文';
+	});
+</script>
+</body>
+</html>

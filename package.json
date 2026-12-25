@@ -1,0 +1,24 @@
+{
+	"name": "story-deck",
+	"version": "0.5.2",
+	"private": true,
+	"license": "MIT",
+	"description": "Obsidian plugin for planning several connected books: foreshadowing, plot, character stats and connections, with checks for contradictions.",
+	"type": "module",
+	"scripts": {
+		"dev": "node esbuild.config.mjs",
+		"build": "tsc -noEmit -skipLibCheck && node esbuild.config.mjs production",
+		"gift": "npm run build && node scripts/make-gift.mjs",
+		"test": "vitest run",
+		"test-vault": "node scripts/make-test-vault.mjs"
+	},
+	"devDependencies": {
+		"@types/node": "^22.15.17",
+		"cytoscape": "^3.35.1",
+		"esbuild": "^0.28.2",
+		"obsidian": "^1.16.0",
+		"typescript": "^5.8.3",
+		"vitest": "^5.1.2",
+		"yaml": "^2.9.1"
+	}
+}
